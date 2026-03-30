@@ -4,7 +4,7 @@
     "bind": "lan",
     "port": 18789,
     "auth": {
-      "token": "YOUR_GATEWAY_TOKEN_HERE"
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
     }
   },
   "channels": {
