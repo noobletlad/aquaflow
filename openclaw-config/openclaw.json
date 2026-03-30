@@ -1,0 +1,32 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "port": 18789,
+    "auth": {
+      "token": "YOUR_GATEWAY_TOKEN_HERE"
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "dmPolicy": "approve",
+      "groupPolicy": "allowlist",
+      "groups": {
+        "allowFrom": ["${ADMIN_TELEGRAM_USER_ID}"]
+      },
+      "commands": {
+        "native": true,
+        "nativeSkills": true
+      },
+      "streaming": true,
+      "capabilities": {
+        "inlineButtons": true
+      }
+    }
+  },
+  "agent": {
+    "model": "anthropic/claude-sonnet-4-20250514"
+  }
+}
