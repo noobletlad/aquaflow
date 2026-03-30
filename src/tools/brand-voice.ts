@@ -31,16 +31,27 @@ export async function loadBrandVoice(): Promise<BrandVoiceConfig> {
   if (cachedConfig) return cachedConfig;
   
   const configPath = resolve(__dirname, '../../config/brand-voice.json');
-  const content = await readFile(configPath, 'utf-8');
-  cachedConfig = JSON.parse(content);
-  return cachedConfig;
+  
+  try {
+    const content = await readFile(configPath, 'utf-8');
+    cachedConfig = JSON.parse(content);
+  } catch (error) {
+    if (error instanceof Error) {
+      throw new Error(`Failed to load brand voice config from ${configPath}: ${error.message}`);
+    }
+    throw new Error(`Failed to load brand voice config from ${configPath}: Unknown error`);
+  }
+  
+  return cachedConfig!;
 }
 
 export class BrandVoice {
   private config: BrandVoiceConfig;
+  private randomSource: () => number;
 
-  constructor(config: BrandVoiceConfig) {
+  constructor(config: BrandVoiceConfig, randomSource?: () => number) {
     this.config = config;
+    this.randomSource = randomSource ?? Math.random;
   }
 
   getTone(): string[] {
@@ -56,12 +67,16 @@ export class BrandVoice {
   }
 
   getRandomCTA(): string {
-    return this.config.cta.examples[Math.floor(Math.random() * this.config.cta.examples.length)];
+    const index = Math.floor(this.randomSource() * this.config.cta.examples.length);
+    return this.config.cta.examples[index];
   }
 
   getEmojis(count: number): string[] {
+    if (count < 0) {
+      throw new Error('Count must be a non-negative number');
+    }
     const emojis = this.config.emoji.preferred;
-    const shuffled = [...emojis].sort(() => 0.5 - Math.random());
+    const shuffled = [...emojis].sort(() => 0.5 - this.randomSource());
     return shuffled.slice(0, count);
   }
 }
