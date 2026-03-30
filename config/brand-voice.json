@@ -1,0 +1,19 @@
+{
+  "tone": ["knowledgeable", "passionate", "approachable"],
+  "vocabulary": {
+    "include": ["aquascape", "terrarium", "ecosystem", "planted"],
+    "exclude": ["cheap", "discount", "bargain"]
+  },
+  "hashtags": {
+    "preferred": ["#Aquascaping", "#Terrarium", "#TheNatureGallery", "#PlantedTank"],
+    "avoid": ["#Sale", "#Discount"]
+  },
+  "cta": {
+    "style": "enthusiastic",
+    "examples": ["Shop now!", "Discover more!", "Explore the collection!"]
+  },
+  "emoji": {
+    "usageLevel": "moderate",
+    "preferred": ["🌿", "✨", "🐠", "🌱", "🏺"]
+  }
+}
