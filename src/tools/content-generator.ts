@@ -107,6 +107,37 @@ export class ContentGenerator {
       }
     }
 
+    if (this.brandVoice) {
+      const vocabulary = this.brandVoice.getVocabulary();
+      for (const word of vocabulary.include) {
+        if (!body.toLowerCase().includes(word.toLowerCase())) {
+          body = body.replace(/(\.)/g, ` $1`).replace(/^/, `${word} `);
+          break;
+        }
+      }
+
+      for (const word of vocabulary.exclude) {
+        body = body.replace(new RegExp(word, 'gi'), '[filtered]');
+      }
+
+      const preferredHashtags = this.brandVoice.getHashtags().preferred;
+      const hashtagTexts = preferredHashtags.map(tag => tag.replace('#', ''));
+      for (const tag of hashtagTexts) {
+        if (!hashtags.some(h => h.toLowerCase().includes(tag.toLowerCase()))) {
+          hashtags.push(`#${tag}`);
+          break;
+        }
+      }
+
+      const cta = this.brandVoice.getRandomCTA();
+      body = body.replace(/(\.)?$/, ` ${cta}$1`);
+
+      const emojis = this.brandVoice.getEmojis(2);
+      if (emojis.length > 0) {
+        body = `${emojis.join('')} ${body}`;
+      }
+    }
+
     const engagementScore = calculateEngagementScore(body, platform, hashtags);
     const now = new Date();
 
