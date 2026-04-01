@@ -43,6 +43,7 @@ const OPTIMAL_TIMES: Record<Platform, OptimalTime[]> = {
 
 export class ContentScheduler extends EventEmitter {
   private posts: Map<string, ScheduledPost> = new Map();
+  private timeouts: Map<string, NodeJS.Timeout> = new Map();
 
   async schedule(post: Omit<ScheduledPost, 'id' | 'status'>): Promise<string> {
     const id = randomUUID();
@@ -59,9 +60,19 @@ export class ContentScheduler extends EventEmitter {
   }
 
   private schedulePublish(id: string, at: Date): void {
+    this.cancelTimeout(id);
     const delay = at.getTime() - Date.now();
     if (delay > 0) {
-      setTimeout(() => this.publish(id), delay);
+      const timeout = setTimeout(() => this.publish(id), delay);
+      this.timeouts.set(id, timeout);
+    }
+  }
+
+  private cancelTimeout(id: string): void {
+    const existing = this.timeouts.get(id);
+    if (existing) {
+      clearTimeout(existing);
+      this.timeouts.delete(id);
     }
   }
 
@@ -70,8 +81,10 @@ export class ContentScheduler extends EventEmitter {
     if (!post || post.status !== 'scheduled') return;
 
     try {
+      await new Promise(resolve => setTimeout(resolve, 10));
       post.status = 'published';
       post.publishedAt = new Date();
+      this.timeouts.delete(id);
       this.emit('published', post);
     } catch (error) {
       post.status = 'failed';
@@ -107,6 +120,7 @@ export class ContentScheduler extends EventEmitter {
     const post = this.posts.get(id);
     if (!post || post.status !== 'scheduled') return false;
     
+    this.cancelTimeout(id);
     post.status = 'cancelled';
     return true;
   }
@@ -122,6 +136,7 @@ export class ContentScheduler extends EventEmitter {
   }
 
   remove(id: string): boolean {
+    this.cancelTimeout(id);
     return this.posts.delete(id);
   }
 
