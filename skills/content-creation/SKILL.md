@@ -111,5 +111,51 @@ Brand voice is configured via `config/brand-voice.json`:
 ```
 
 **Blog Article:**
-Includes structured content with Introduction, Key Benefits, Care Tips, and Conclusion sections.
+```
+Moss Ball Care Guide: Everything You Need to Know
+
+Introduction
+Moss balls (Selaginella braunii) are a stunning addition to any aquascape or terrarium. These lush, green plants bring a touch of forest serenity to your space while being remarkably easy to care for. In this guide, we'll explore why moss balls are perfect for your setup and how to keep them thriving.
+
+Key Benefits
+Natural Air Purifier: Moss balls help filter your aquarium water, absorbing nitrates and impurities.
+Low Maintenance: Unlike many live plants, moss balls require no special lighting or CO2 supplementation.
+Versatile Use: Perfect for aquascapes, terrariums, paludariums, and even desktop decor.
+Long-Lasting: With proper care, moss balls can live for years, growing slowly but steadily.
+Durable: Can survive in a wide range of temperatures and water conditions.
+
+Care Tips
+- Place in low to moderate lighting for best growth
+- Keep substrate moist but not waterlogged
+- Mist terrariums every 2-3 days
+- Avoid direct hot sunlight which can cause browning
+- Gently squeeze excess water every few weeks to prevent rot
+- Rotate the moss ball occasionally for even growth
+
+Conclusion
+Moss balls are an excellent choice for both beginner and experienced plant enthusiasts. Their adaptability, low maintenance requirements, and beautiful appearance make them a standout addition to any planted setup. At The Nature Gallery, we source only the healthiest moss balls to ensure your success. Stop by our store or shop online to add these beautiful plants to your collection today!
+```
+
+**Email Newsletter:**
+```
+Subject: 🌿 New Arrival: Beautiful Live Moss Balls Are Here!
+
+Preheader: Transform your aquarium with these stunning, low-maintenance plants
+
+Body:
+Hi {customer_name},
+
+We're excited to announce that our premium moss balls are now in stock! 🌿
+
+These beautiful live plants are perfect for aquascapes, terrariums, and more. Here's what makes them special:
+
+• Natural water filtration
+• Zero maintenance requirements  
+• Perfect for any skill level
+
+Shop Moss Balls →
+{shop_url}
+
+The Nature Gallery
+Your Source for Quality Live Plants
 ```
