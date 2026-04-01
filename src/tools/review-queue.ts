@@ -103,6 +103,7 @@ export class ReviewQueue {
   }
 
   remove(id: string): boolean {
+    this.feedback.delete(id);
     return this.drafts.delete(id);
   }
 
